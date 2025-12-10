@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canitlan Eats - Pizza, Burgers, Milk Tea & Fries</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #e74c3c;
+            --secondary: #f39c12;
+            --accent: #2ecc71;
+            --dark: #2c3e50;
+            --light: #f9f9f9;
+            --shadow: 0 4px 12px rgba(0,0,0,0.1);
+            --border-radius: 10px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.95)), url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            color: var(--secondary);
+            font-size: 2.2rem;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        .location {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .location i {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        nav a:hover, nav a.active {
+            color: var(--secondary);
+        }
+        
+        nav a.active:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+        
+        .cart-icon {
+            position: relative;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1565299507177-b0ac66763828?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e67e22;
+        }
+        
+        /* Food Categories */
+        .section-title {
+            text-align: center;
+            margin: 3rem 0 1.5rem;
+            color: var(--dark);
+            font-size: 2.2rem;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--secondary);
+            border-radius: 2px;
+        }
+        
+        .categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            width: 200px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .category-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        /* Menu Items */
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .menu-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .menu-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .menu-content {
+            padding: 1.5rem;
+        }
+        
+        .menu-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .menu-content p {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+        
+        .price {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .sizes {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+        
+        .size-btn {
+            padding: 5px 15px;
+            background-color: #eee;
+            border-radius: 20px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .size-btn.active {
+            background-color: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+        
+        .add-to-cart {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .add-to-cart:hover {
+            background-color: #c0392b;
+        }
+        
+        /* Location Section */
+        .location-section {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 3rem;
+        }
+        
+        .location-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .location-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .location-text h2 {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+        
+        .map {
+            flex: 1;
+            min-width: 300px;
+            height: 300px;
+            background-color: #ddd;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            background-image: url('https://maps.googleapis.com/maps/api/staticmap?center=Canitlan,Surigao+Del+Sur,Philippines&zoom=13&size=600x300&scale=2&key=YOUR_KEY_HERE');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .map-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: var(--secondary);
+        }
+        
+        .contact-info i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Cart Modal */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            max-width: 400px;
+            height: 100%;
+            background-color: white;
+            z-index: 2000;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            overflow-y: auto;
+        }
+        
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            background-color: var(--dark);
+            color: white;
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .cart-items {
+            padding: 1.5rem;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-info h4 {
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .cart-item-price {
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .cart-total {
+            padding: 1.5rem;
+            background-color: #f9f9f9;
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .checkout-btn:hover {
+            background-color: #27ae60;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            nav ul {
+                gap: 1.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--dark);
+                padding: 1rem;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s;
+                box-shadow: var(--shadow);
+            }
+            
+            nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .logo {
+                justify-content: center;
+            }
+            
+            .cart-modal {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-utensils logo-icon"></i>
+                <div>
+                    <h1>Canitlan <span>Eats</span></h1>
+                    <div class="location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Municipality of Canitlan, Surigao del Sur</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li>
+                        <div class="cart-icon" id="cartIcon">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Craving Pizza, Burgers, Milk Tea or Fries?</h2>
+            <p>We deliver the best comfort food right to your doorstep in Canitlan, Surigao del Sur. Choose from our wide selection of delicious foods in different sizes to satisfy your cravings!</p>
+            <a href="#menu" class="btn">Order Now</a>
+        </div>
+    </section>
+
+    <!-- Food Categories -->
+    <div class="container">
+        <h2 class="section-title">Our Food Categories</h2>
+        <div class="categories">
+            <div class="category-card" data-category="pizza">
+                <i class="fas fa-pizza-slice category-icon"></i>
+                <h3>Pizza</h3>
+                <p>From classic cheese to loaded specials</p>
+            </div>
+            <div class="category-card" data-category="burger">
+                <i class="fas fa-hamburger category-icon"></i>
+                <h3>Burgers</h3>
+                <p>Juicy burgers with fresh ingredients</p>
+            </div>
+            <div class="category-card" data-category="milktea">
+                <i class="fas fa-glass-whiskey category-icon"></i>
+                <h3>Milk Tea</h3>
+                <p>Refreshing milk tea in various flavors</p>
+            </div>
+            <div class="category-card" data-category="fries">
+                <i class="fas fa-french-fries category-icon"></i>
+                <h3>Fries</h3>
+                <p>Crispy fries with delicious dips</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Section -->
+    <div class="container" id="menu">
+        <h2 class="section-title">Our Menu</h2>
+        <div class="menu-items">
+            <!-- Pizza Items -->
+            <div class="menu-card" data-category="pizza">
+                <div class="menu-img" style="background-image: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')"></div>
+                <div class="menu-content">
+                    <h3>Classic Cheese Pizza</h3>
+                    <p>Traditional pizza with our special tomato sauce and loads of mozzarella cheese.</p>
+                    <div class="price">₱199 - ₱399</div>
+                    <div class="sizes">
+                        <div class="size-btn active" data-size="small" data-price="199">Small (10")</div>
+                        <div class="size-btn" data-size="medium" data-price="299">Medium (12")</div>
+                        <div class="size-btn" data-size="large" data-price="399">Large (14")</div>
+                    </div>
+                    <button class="add-to-cart" data-item="Classic Cheese Pizza" data-price="199">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="menu-card" data-category="pizza">
+                <div class="menu-img" style="background-image: url('https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')"></div>
+                <div class="menu-content">
+                    <h3>Pepperoni Supreme</h3>
+                    <p>Loaded with double pepperoni, mushrooms, and extra cheese on top.</p>
+                    <div class="price">₱249 - ₱449</div>
+                    <div class="sizes">
+                        <div class="size-btn active" data-size="small" data-price="249">Small (10")</div>
+                        <div class="size-btn" data-size="medium" data-price="349">Medium (12")</div>
+                        <div class="size-btn" data-size="large" data-price="449">Large (14")</div>
+                    </div>
+                    <button class="add-to-cart" data-item="Pepperoni Supreme" data-price="249">Add to Cart</button>
+                </div>
+            </div>
+            
+            <!-- Burger Items -->
+            <div class="menu-card" data-category="burger">
+                <div class="menu-img" style="background-image: url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w-800&q=80')"></div>
+                <div class="menu-content">
+                    <h3>Classic Cheeseburger</h3>
+                    <p>Juicy beef patty with cheese, lettuce, tomato, and special sauce.</p>
+                    <div class="price">₱99 - ₱169</div>
+                    <div class="sizes">
+                        <div class="size-btn active" data-size="single" data-price="99">Single</div>
+                        <div class="size-btn" data-size="double" data-price="149">Double</div>
+                        <div class="size-btn" data-size="triple" data-price="169">Triple</div>
+                    </div>
+                    <button class="add-to-cart" data-item="Classic Cheeseburger" data-price="99">Add to Cart</button>
+                </div>
+            </div>
+            
+            <!-- Milk Tea Items -->
+            <div class="menu-card" data-category="milktea">
+                <div class="menu-img" style="background-image: url('data:image/jpeg;base64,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')"></div>
+                <div class="menu-content">
+                    <h3>Classic Pearl Milk Tea</h3>
+                    <p>Original milk tea with chewy tapioca pearls. Customizable sweetness.</p>
+                    <div class="price">₱79 - ₱119</div>
+                    <div class="sizes">
+                        <div class="size-btn active" data-size="regular" data-price="79">Regular (12oz)</div>
+                        <div class="size-btn" data-size="large" data-price="99">Large (16oz)</div>
+                        <div class="size-btn" data-size="jumbo" data-price="119">Jumbo (22oz)</div>
+                    </div>
+                    <button class="add-to-cart" data-item="Classic Pearl Milk Tea" data-price="79">Add to Cart</button>
+                </div>
+            </div>
+            
+            <!-- Fries Items -->
+            <div class="menu-card" data-category="fries">
+                <div class="menu-img" style="background-image: url('https://images.unsplash.com/photo-1573080496219-bb080dd4f877?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')"></div>
+                <div class="menu-content">
+                    <h3>Classic French Fries</h3>
+                    <p>Crispy golden fries with a pinch of salt. Served with ketchup or mayo.</p>
+                    <div class="price">₱59 - ₱119</div>
+                    <div class="sizes">
+                        <div class="size-btn active" data-size="small" data-price="59">Small</div>
+                        <div class="size-btn" data-size="medium" data-price="89">Medium</div>
+                        <div class="size-btn" data-size="large" data-price="119">Large</div>
+                    </div>
+                    <button class="add-to-cart" data-item="Classic French Fries" data-price="59">Add to Cart</button>
+                </div>
+            </div>
+            
+            <div class="menu-card" data-category="fries">
+                <div class="menu-img" style="background-image: url('https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')"></div>
+                <div class="menu-content">
+                    <h3>Cheese Loaded Fries</h3>
+                    <p>Crispy fries topped with melted cheese and bacon bits.</p>
+                    <div class="price">₱99 - ₱169</div>
+                    <div class="sizes">
+                        <div class="size-btn active" data-size="small" data-price="99">Small</div>
+                        <div class="size-btn" data-size="medium" data-price="139">Medium</div>
+                        <div class="size-btn" data-size="large" data-price="169">Large</div>
+                    </div>
+                    <button class="add-to-cart" data-item="Cheese Loaded Fries" data-price="99">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Location Section -->
+    <section class="location-section" id="about">
+        <div class="container location-content">
+            <div class="location-text">
+                <h2>Serving Canitlan, Surigao del Sur</h2>
+                <p>We are proud to be the go-to food delivery service in Canitlan. Our kitchen is located right in the heart of the municipality, ensuring fresh and hot food delivered to your home in no time.</p>
+                <p>We source our ingredients locally whenever possible, supporting Canitlan farmers and businesses. Our commitment is to provide delicious food that brings people together.</p>
+                <p>Delivery hours: 10:00 AM - 10:00 PM daily</p>
+                <p>Call us: <strong>0912-345-6789</strong></p>
+                <a href="#contact" class="btn btn-secondary">Contact Us</a>
+            </div>
+            <div class="map">
+                <div class="map-overlay">Canitlan, Surigao del Sur</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Canitlan Eats</h3>
+                    <p>Your favorite food delivery service in Canitlan, Surigao del Sur. We specialize in pizza, burgers, milk tea, and fries delivered hot and fresh to your doorstep.</p>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> Poblacion, Canitlan, Surigao del Sur</p>
+                        <p><i class="fas fa-phone"></i> 0912-345-6789</p>
+                        <p><i class="fas fa-envelope"></i> info@canitlaneats.com</p>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#">Delivery Areas</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Food Categories</h3>
+                    <ul>
+                        <li><a href="#" data-category="pizza">Pizza</a></li>
+                        <li><a href="#" data-category="burger">Burgers</a></li>
+                        <li><a href="#" data-category="milktea">Milk Tea</a></li>
+                        <li><a href="#" data-category="fries">Fries</a></li>
+                        <li><a href="#">Combos & Deals</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Follow Us</h3>
+                    <p>Stay updated with our latest offers and new menu items.</p>
+                    <div style="margin-top: 1rem;">
+                        <a href="#" style="color: white; font-size: 1.5rem; margin-right: 15px;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: white; font-size: 1.5rem; margin-right: 15px;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: white; font-size: 1.5rem;"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Canitlan Eats. All rights reserved. Proudly serving Canitlan, Surigao del Sur.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h3>Your Order</h3>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be added here dynamically -->
+            <p id="emptyCartMessage">Your cart is empty. Add some delicious items from our menu!</p>
+        </div>
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cartTotal">₱0</span>
+        </div>
+        <button class="checkout-btn" id="checkoutBtn">Checkout</button>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Cart functionality
+        const cartIcon = document.getElementById('cartIcon');
+        const cartModal = document.getElementById('cartModal');
+        const closeCart = document.getElementById('closeCart');
+        const cartCount = document.getElementById('cartCount');
+        const cartItems = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+        const emptyCartMessage = document.getElementById('emptyCartMessage');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        
+        let cart = [];
+        
+        // Open cart modal
+        cartIcon.addEventListener('click', () => {
+            cartModal.style.display = 'block';
+        });
+        
+        // Close cart modal
+        closeCart.addEventListener('click', () => {
+            cartModal.style.display = 'none';
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === cartModal) {
+                cartModal.style.display = 'none';
+            }
+        });
+        
+        // Size selection
+        document.querySelectorAll('.size-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active class from all size buttons in this menu card
+                const parentCard = this.closest('.menu-card');
+                parentCard.querySelectorAll('.size-btn').forEach(b => {
+                    b.classList.remove('active');
+                });
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                // Update price display
+                const priceElement = parentCard.querySelector('.price');
+                const baseItemName = this.closest('.menu-content').querySelector('h3').textContent;
+                const price = this.getAttribute('data-price');
+                const size = this.getAttribute('data-size');
+                
+                // Update the add to cart button data
+                const addToCartBtn = parentCard.querySelector('.add-to-cart');
+                addToCartBtn.setAttribute('data-price', price);
+                addToCartBtn.setAttribute('data-size', size);
+                
+                // Update price display based on sizes available
+                const allSizes = parentCard.querySelectorAll('.size-btn');
+                let minPrice = allSizes[0].getAttribute('data-price');
+                let maxPrice = allSizes[allSizes.length-1].getAttribute('data-price');
+                
+                if (minPrice === maxPrice) {
+                    priceElement.textContent = `₱${minPrice}`;
+                } else {
+                    priceElement.textContent = `₱${minPrice} - ₱${maxPrice}`;
+                }
+            });
+        });
+        
+        // Add to cart functionality
+        document.querySelectorAll('.add-to-cart').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const itemName = this.getAttribute('data-item');
+                const price = parseInt(this.getAttribute('data-price'));
+                const size = this.getAttribute('data-size');
+                const category = this.closest('.menu-card').getAttribute('data-category');
+                
+                // Generate a unique ID for the cart item
+                const itemId = `${category}-${itemName.replace(/\s+/g, '-').toLowerCase()}-${size}`;
+                
+                // Check if item already exists in cart
+                const existingItemIndex = cart.findIndex(item => item.id === itemId);
+                
+                if (existingItemIndex !== -1) {
+                    // Update quantity if item already exists
+                    cart[existingItemIndex].quantity += 1;
+                } else {
+                    // Add new item to cart
+                    cart.push({
+                        id: itemId,
+                        name: itemName,
+                        size: size,
+                        price: price,
+                        quantity: 1
+                    });
+                }
+                
+                // Update cart UI
+                updateCartUI();
+                
+                // Show notification
+                showNotification(`${itemName} (${size}) added to cart!`);
+            });
+        });
+        
+        // Update cart UI
+        function updateCartUI() {
+            // Update cart count
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            // Clear cart items
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                // Show empty cart message
+                emptyCartMessage.style.display = 'block';
+                cartTotal.textContent = '₱0';
+                return;
+            }
+            
+            // Hide empty cart message
+            emptyCartMessage.style.display = 'none';
+            
+            // Calculate total and display items
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const cartItemElement = document.createElement('div');
+                cartItemElement.className = 'cart-item';
+                cartItemElement.innerHTML = `
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <p>${item.size} • ${item.quantity}x</p>
+                    </div>
+                    <div class="cart-item-price">₱${itemTotal}</div>
+                `;
+                
+                cartItems.appendChild(cartItemElement);
+            });
+            
+            // Update total
+            cartTotal.textContent = `₱${total}`;
+        }
+        
+        // Checkout button
+        checkoutBtn.addEventListener('click', () => {
+            if (cart.length === 0) {
+                alert('Your cart is empty! Add some items before checking out.');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            alert(`Thank you for your order! Total: ₱${total}\n\nYour order will be delivered within 30-45 minutes in Canitlan.`);
+            
+            // Clear cart
+            cart = [];
+            updateCartUI();
+            cartModal.style.display = 'none';
+        });
+        
+        // Filter by category
+        document.querySelectorAll('.category-card, .footer-column a[data-category]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const category = this.getAttribute('data-category');
+                
+                if (category) {
+                    // Scroll to menu
+                    document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+                    
+                    // Highlight active category
+                    document.querySelectorAll('.category-card').forEach(card => {
+                        card.style.opacity = '0.7';
+                    });
+                    this.style.opacity = '1';
+                    
+                    // Show only items from selected category
+                    document.querySelectorAll('.menu-card').forEach(card => {
+                        if (card.getAttribute('data-category') === category) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                    
+                    // Update section title
+                    const categoryNames = {
+                        pizza: 'Pizza',
+                        burger: 'Burgers',
+                        milktea: 'Milk Tea',
+                        fries: 'Fries'
+                    };
+                    document.querySelector('#menu .section-title').textContent = `Our ${categoryNames[category]} Menu`;
+                }
+            });
+        });
+        
+        // Show all menu items when clicking home or menu links
+        document.querySelectorAll('nav a, .footer-column a:not([data-category])').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.getAttribute('href') === '#menu' || this.textContent === 'Menu') {
+                    e.preventDefault();
+                    document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+                    
+                    // Reset category filter
+                    document.querySelectorAll('.category-card').forEach(card => {
+                        card.style.opacity = '1';
+                    });
+                    
+                    document.querySelectorAll('.menu-card').forEach(card => {
+                        card.style.display = 'block';
+                    });
+                    
+                    document.querySelector('#menu .section-title').textContent = 'Our Menu';
+                }
+            });
+        });
+        
+        // Notification function
+        function showNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background-color: var(--accent);
+                color: white;
+                padding: 15px 20px;
+                border-radius: 5px;
+                z-index: 3000;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                font-weight: 600;
+                transform: translateY(100px);
+                opacity: 0;
+                transition: transform 0.3s, opacity 0.3s;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.style.transform = 'translateY(0)';
+                notification.style.opacity = '1';
+            }, 10);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.transform = 'translateY(100px)';
+                notification.style.opacity = '0';
+                
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+        
+        // Initialize cart UI
+        updateCartUI();
+    </script>
+</body>
+</html>
